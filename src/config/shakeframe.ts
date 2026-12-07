@@ -189,7 +189,7 @@ export const shakeframeContent: Record<
           number: "01",
           title: "Privacy Policy",
           description:
-            "How ShakeFrame handles photo permissions, 100% on-device AI depth and color processing, local storage, Home Screen widgets, and Apple StoreKit purchases.",
+            "How ShakeFrame handles photo permissions, 100% on-device AI depth and color processing, local storage, Home Screen widgets, Apple StoreKit purchases, and optional in-app feedback via Apple iCloud.",
           actionLabel: "Read Privacy Policy",
           href: shakeframeMeta.routes.en.privacy,
         },
@@ -244,7 +244,7 @@ export const shakeframeContent: Record<
       summaryBadge: "DATA NOT COLLECTED",
       summaryTitle: "100% On-Device Processing",
       summaryBody:
-        "ShakeFrame does not require an account, does not operate a cloud backend, and does not collect, transmit, or share your photos, stickers, or usage analytics with us or any third party.",
+        "ShakeFrame does not require an account, does not operate a self-hosted backend, and does not collect, transmit, or share your photos, stickers, or usage analytics with us or any third party. The only data ever sent off-device is what you voluntarily choose to submit through the optional Send Feedback form in Settings.",
       sections: [
         {
           id: "data-collection",
@@ -256,11 +256,11 @@ export const shakeframeContent: Record<
           bullets: [
             {
               label: "No account or personal profile",
-              text: "You never need to register, sign in, or provide your name, email address, or phone number inside the app.",
+              text: "You never need to register, sign in, or provide your name, email address, or phone number to use ShakeFrame.",
             },
             {
               label: "No photo or media uploads",
-              text: "Original photos, generated 3D sway Live Photos, static prints, custom stickers, inscriptions, and photo wall layouts never leave your device.",
+              text: "Original photos, generated 3D sway Live Photos, static prints, custom stickers, inscriptions, and photo wall layouts never leave your device during editing, archiving, or exporting. Images are transmitted only if you voluntarily attach screenshots inside the optional Send Feedback form.",
             },
             {
               label: "No analytics, ads, or cross-app tracking",
@@ -353,8 +353,44 @@ export const shakeframeContent: Record<
           ],
         },
         {
-          id: "external-links",
+          id: "in-app-feedback",
           number: "05",
+          title: "Optional In-App Feedback",
+          paragraphs: [
+            "ShakeFrame provides an optional “Send Feedback” form under Settings → About so you can report bugs or share suggestions directly with the developer. Using this form is entirely voluntary and is never required to use ShakeFrame.",
+          ],
+          bullets: [
+            {
+              label: "Voluntary content you submit",
+              text: "Only when you explicitly tap Send does ShakeFrame submit the information you entered in the form: your selected feedback category, your written message, optional contact details you type in (such as an email address or social handle, used solely to reply to you), and up to 3 optional screenshots you choose to attach. Attached images are resized and compressed locally on your device (≤ 1280 px, ≤ 300 KB JPEG) with source EXIF and GPS metadata stripped before upload.",
+            },
+            {
+              label: "Transparent, opt-in diagnostics",
+              text: "An “Include Device & App Info” toggle appears in the form alongside the exact single-line text to be included (hardware model identifier, OS version, ShakeFrame version, app language, and PRO/Free status). No hidden fields are ever collected silently. If you turn this switch off, none of those diagnostic fields are sent.",
+            },
+            {
+              label: "Submitted via Apple iCloud (CloudKit)",
+              text: "Feedback is written directly to ShakeFrame’s Apple CloudKit container (iCloud.com.cerbur.shakeframe) with zero self-hosted servers and zero third-party SDKs. ShakeFrame never queries or accesses your Apple Account name, email address, or iCloud user identity. Write-only access rules prevent other users from reading any submitted feedback.",
+            },
+            {
+              label: "Fallback options",
+              text: "If iCloud is unavailable or not signed in on your device, your text and images remain preserved and you may choose to send them via Apple’s system Mail composer (to cerbur@foxmail.com) or copy the text manually and reach out through our Technical Support page.",
+            },
+            {
+              label: "Purpose, retention & deletion",
+              text: "Submitted feedback is used exclusively for troubleshooting, replying to your inquiry (when you provide contact details), and improving ShakeFrame — never for advertising, behavioral analytics, or tracking. You may request deletion of any feedback you submitted at any time by emailing cerbur@foxmail.com.",
+            },
+          ],
+          links: [
+            {
+              label: "Apple Privacy Policy",
+              href: shakeframeMeta.applePrivacyUrl,
+            },
+          ],
+        },
+        {
+          id: "external-links",
+          number: "06",
           title: "External Links",
           paragraphs: [
             "ShakeFrame provides optional links to external pages such as Apple’s Standard EULA, this Privacy Policy, our Technical Support page, and the developer’s Xiaohongshu profile. When you choose to open an external link, you leave ShakeFrame and the destination website or app is governed by its own privacy policy.",
@@ -362,7 +398,7 @@ export const shakeframeContent: Record<
         },
         {
           id: "children-and-changes",
-          number: "06",
+          number: "07",
           title: "Children’s Privacy & Policy Updates",
           paragraphs: [
             "Because ShakeFrame does not collect personal data, we do not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your region).",
@@ -371,7 +407,7 @@ export const shakeframeContent: Record<
         },
         {
           id: "contact",
-          number: "07",
+          number: "08",
           title: "Contact Us",
           paragraphs: [
             "If you have any questions about this Privacy Policy or how ShakeFrame handles your data, please contact the developer directly:",
@@ -513,7 +549,7 @@ export const shakeframeContent: Record<
         {
           question: "Are my photos uploaded to a cloud server?",
           answer:
-            "No. All depth estimation, occlusion inpainting, color filters, rendering, and gallery storage run 100% locally on your device. Deleting items in ShakeFrame or uninstalling the app removes them from your device.",
+            "No. All depth estimation, occlusion inpainting, color filters, rendering, and gallery storage run 100% locally on your device. Deleting items in ShakeFrame or uninstalling the app removes them from your device. Images leave your device only if you voluntarily attach screenshots inside Settings → Send Feedback.",
         },
       ],
       legalSectionTitle: "App Info & Legal",
@@ -572,7 +608,7 @@ export const shakeframeContent: Record<
           number: "01",
           title: "隐私政策",
           description:
-            "详细说明摇摇相纸如何处理相册权限、端侧 3D 纵深与滤镜渲染、本地存储、桌面小组件数据以及 Apple StoreKit 应用内购买。",
+            "详细说明摇摇相纸如何处理相册权限、端侧 3D 纵深与滤镜渲染、本地存储、桌面小组件数据、Apple StoreKit 应用内购买以及可选的应用内意见反馈。",
           actionLabel: "查看隐私政策",
           href: shakeframeMeta.routes.zh.privacy,
         },
@@ -627,7 +663,7 @@ export const shakeframeContent: Record<
       summaryBadge: "不收集任何数据",
       summaryTitle: "100% 本地端侧处理",
       summaryBody:
-        "摇摇相纸无需账号登录，不设云端服务器，不会收集、上传、出售或向任何第三方共享你的照片、贴纸、设备标识或使用行为数据。",
+        "摇摇相纸无需账号登录，不设自建云端服务器，不会收集、上传、出售或向任何第三方共享你的照片、贴纸、设备标识或使用行为数据。唯一会离开设备的内容，仅限于你在「设置 → 意见反馈」中主动填写并点击提交的反馈信息。",
       sections: [
         {
           id: "data-collection",
@@ -639,11 +675,11 @@ export const shakeframeContent: Record<
           bullets: [
             {
               label: "无账号与个人资料",
-              text: "应用内不要求注册或登录，也不收集你的姓名、邮箱、手机号或位置信息。",
+              text: "使用摇摇相纸无需注册或登录，应用不会要求或静默收集你的姓名、邮箱、手机号或位置信息。",
             },
             {
               label: "不上传照片与作品",
-              text: "你的原图、3D 摇晃实况照片、静态相纸、自定义贴纸、手写题字与照片墙布局绝不会被上传到外部服务器。",
+              text: "你在创作、归档与导出过程中的原图、3D 摇晃实况照片、静态相纸、自定义贴纸、手写题字与照片墙布局绝不会上传至任何服务器。图片仅会在你主动使用「意见反馈」并自行选取截图附件时提交。",
             },
             {
               label: "无第三方统计、广告或跨应用追踪",
@@ -736,8 +772,44 @@ export const shakeframeContent: Record<
           ],
         },
         {
-          id: "external-links",
+          id: "in-app-feedback",
           number: "05",
+          title: "可选的应用内意见反馈",
+          paragraphs: [
+            "摇摇相纸在「设置 → 关于 → 意见反馈」中提供完全可选的应用内反馈入口，方便你直接向开发者反馈 Bug 或提出建议。使用该功能完全出于自愿，不提交任何反馈也可正常使用全部功能。",
+          ],
+          bullets: [
+            {
+              label: "仅提交你主动填写与选取的内容",
+              text: "仅当你主动点击「提交」时，应用才会发送你在表单中输入的内容：反馈类型、文字描述、选填的联系方式（邮箱 / 微信号等，仅用于回复你）以及你自行选取的图片附件（最多 3 张）。所选图片在上传前会在本机压缩为长边 ≤ 1280 px、体积 ≤ 300 KB 的 JPEG，并自动剥离原始 EXIF 与 GPS 位置等元数据。",
+            },
+            {
+              label: "透明可控的诊断信息开关",
+              text: "表单底部提供「附带设备与版本信息」开关，并直接在界面明文展示即将附带的完整单行信息（设备型号标识、系统版本、摇摇相纸版本号、应用语言与 PRO/Free 状态），绝不在后台静默采集任何未展示字段。关闭该开关后，提交数据中不会包含任何设备、系统、版本或会员信息。",
+            },
+            {
+              label: "通过 Apple iCloud（CloudKit）安全提交",
+              text: "反馈内容直接写入摇摇相纸的 Apple CloudKit 容器（iCloud.com.cerbur.shakeframe），零自建服务器、零第三方 SDK。应用严格不调用身份查询接口，不会获取你的 Apple 账户姓名、邮箱或 iCloud 身份信息；权限配置为仅允许写入（Create），其他用户无法读取你提交的任何内容。",
+            },
+            {
+              label: "未登录 iCloud 时的备选方式",
+              text: "若设备未登录 iCloud 或暂时无法访问网络，应用会完整保留你已输入的文字与图片，你可以选择通过系统「邮件」发送至 cerbur@foxmail.com，或复制反馈内容前往技术支持页联系开发者。",
+            },
+            {
+              label: "用途、保留与删除",
+              text: "你提交的反馈仅用于问题排查、回复你的咨询（如你填写了联系方式）及产品改进，绝不用于广告投放、数据分析或跨应用追踪。你可随时发送邮件至 cerbur@foxmail.com 要求删除此前提交的反馈记录。",
+            },
+          ],
+          links: [
+            {
+              label: "Apple 隐私政策",
+              href: shakeframeMeta.applePrivacyUrl,
+            },
+          ],
+        },
+        {
+          id: "external-links",
+          number: "06",
           title: "外部链接",
           paragraphs: [
             "应用内包含指向外部页面的可选链接（如 Apple 标准使用条款、本隐私政策页、技术支持页及开发者小红书主页）。点击这些链接后将离开摇摇相纸，目标网站或应用受其各自的隐私政策约束。",
@@ -745,7 +817,7 @@ export const shakeframeContent: Record<
         },
         {
           id: "children-and-changes",
-          number: "06",
+          number: "07",
           title: "儿童隐私与政策更新",
           paragraphs: [
             "由于摇摇相纸不收集任何个人数据，我们不会有意收集 13 周岁以下（或所在司法辖区适用法定年龄以下）儿童的个人信息。",
@@ -754,7 +826,7 @@ export const shakeframeContent: Record<
         },
         {
           id: "contact",
-          number: "07",
+          number: "08",
           title: "联系我们",
           paragraphs: [
             "如果你对本隐私政策或摇摇相纸的数据处理方式有任何疑问，欢迎通过以下方式联系开发者：",
@@ -892,7 +964,7 @@ export const shakeframeContent: Record<
         {
           question: "我的照片会上传到云端服务器吗？",
           answer:
-            "不会。所有深度估计、遮挡补全、滤镜渲染与图库归档均 100% 在本机完成，不会上传至任何服务器。应用内删除或卸载应用即可清除本地数据。",
+            "不会。所有深度估计、遮挡补全、滤镜渲染与图库归档均 100% 在本机完成，应用内删除或卸载应用即可清除本地数据。图片仅会在你主动进入「设置 → 意见反馈」并自行选择截图附件提交时发送给开发者。",
         },
       ],
       legalSectionTitle: "应用信息与法律条款",
