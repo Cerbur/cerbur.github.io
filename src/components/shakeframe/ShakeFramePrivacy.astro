@@ -1,0 +1,78 @@
+---
+import ShakeFrameShell from "./ShakeFrameShell.astro";
+import Section from "../ui/Section.astro";
+import Arrow from "../ui/Arrow.astro";
+import {
+  shakeframeContent,
+  type ShakeFrameLocale,
+} from "../../config/shakeframe";
+
+interface Props {
+  locale: ShakeFrameLocale;
+}
+
+const { locale } = Astro.props;
+const copy = shakeframeContent[locale];
+const page = copy.privacy;
+const separator = locale === "zh" ? "：" : ": ";
+---
+
+<ShakeFrameShell
+  locale={locale}
+  page="privacy"
+  title={page.pageTitle}
+  description={page.pageDescription}
+>
+  <section id="privacy-intro" class="doc-hero">
+    <p class="eyebrow accent">{page.eyebrow}</p>
+    <h1>{page.heading}</h1>
+    <p class="doc-lead">{page.lead}</p>
+
+    <div class="doc-meta">
+      {page.meta.map((item) => (
+        <span>{item}</span>
+      ))}
+    </div>
+
+    <div class="card doc-summary-card mt-8">
+      <span class="tag status-tag">{page.summaryBadge}</span>
+      <h2 class="mt-4">{page.summaryTitle}</h2>
+      <p class="muted mt-3">{page.summaryBody}</p>
+    </div>
+  </section>
+
+  {page.sections.map((section) => (
+    <Section id={section.id} title={section.title} number={section.number}>
+      <div class="space-y-4">
+        {section.paragraphs?.map((paragraph) => (
+          <p class="prose-copy">{paragraph}</p>
+        ))}
+
+        {section.bullets && (
+          <ul class="doc-list mt-2">
+            {section.bullets.map((bullet) => (
+              <li>
+                <strong>
+                  {bullet.label}
+                  {separator}
+                </strong>
+                {bullet.text}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {section.links && (
+          <div class="flex flex-wrap gap-x-6 gap-y-3 pt-2">
+            {section.links.map((link) => (
+              <a class="text-link" href={link.href}>
+                {link.label}
+                <Arrow />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </Section>
+  ))}
+</ShakeFrameShell>

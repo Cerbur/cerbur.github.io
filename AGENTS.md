@@ -8,6 +8,7 @@ This is cerbur’s personal developer homepage and the entry point to separately
 - Preserve TypeScript safety. Personal content, metadata, navigation, social links, projects, and section copy live in `src/config/site.ts`.
 - Do not invent experience, projects, personal skills, contact details, or a resume. Empty lists render explicit placeholders; nullable URLs render text instead of broken links.
 - Project cards navigate to a separate repository’s landing page at `https://cerbur.github.io/{repo}/`. Writing navigates to the separate `cerbur/blog` site at `/blog/`. Do not add their systems or detail pages here.
+- Exception: static App Store legal and support pages for ShakeFrame (`摇摇相纸`) are maintained directly under `/shakeframe/` (`src/config/shakeframe.ts`, `src/components/shakeframe/`, `src/pages/shakeframe/`). Keep all ShakeFrame copy centralized in `src/config/shakeframe.ts`.
 - Reuse existing components and shared section/card patterns. Keep abstractions small and useful.
 - Add dependencies only with a clear need. Do not casually add React. Use an Astro island only when interaction truly requires it; prefer native HTML first.
 

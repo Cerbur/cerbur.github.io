@@ -77,16 +77,28 @@ This is the special **User Site** repository, not a project site: `astro.config.
 ## Structure and agent conventions
 
 ```text
-src/config/site.ts          Typed content, links, metadata
-src/components/             Header and footer
-src/components/sections/    Hero → About → Experience → Projects → Stack → Writing → Contact
-src/components/ui/          Shared section, empty state, and arrow
-src/layouts/                Document shell and metadata
-src/pages/index.astro       Homepage composition
-src/styles/global.css       Shared design tokens and responsive patterns
-public/                     Root static assets
-scripts/verify-build.mjs    Production-output checks
+src/config/site.ts            Typed homepage content, links, metadata
+src/config/shakeframe.ts      Typed bilingual ShakeFrame privacy & support copy
+src/components/               Header, footer, and ShakeFrame doc components
+src/components/sections/      Hero → About → Experience → Projects → Stack → Writing → Contact
+src/components/ui/            Shared section, empty state, and arrow
+src/layouts/                  Document shell and metadata
+src/pages/index.astro         Homepage composition
+src/pages/shakeframe/         ShakeFrame App Store hub, privacy policy, and support (EN & zh-Hans)
+src/styles/global.css         Shared design tokens and responsive patterns
+public/                       Root static assets
+scripts/verify-build.mjs      Production-output checks (root + ShakeFrame routes)
 ```
+
+### ShakeFrame App Store pages (`/shakeframe/`)
+
+Static bilingual documentation for **ShakeFrame (摇摇相纸)** is hosted under `/shakeframe/` so App Store Connect and the iOS/iPadOS app can link directly to public HTTPS URLs:
+
+- Overview: `https://cerbur.github.io/shakeframe/` (EN) · `https://cerbur.github.io/shakeframe/zh/` (简体中文)
+- Privacy Policy: `https://cerbur.github.io/shakeframe/privacy/` (EN) · `https://cerbur.github.io/shakeframe/zh/privacy/` (简体中文)
+- Technical Support: `https://cerbur.github.io/shakeframe/support/` (EN) · `https://cerbur.github.io/shakeframe/zh/support/` (简体中文)
+
+Edit all ShakeFrame copy, contact links, and effective dates in `src/config/shakeframe.ts`, then run `npm run validate && npm run build && npm run verify:build`.
 
 Agents must start at **[AGENTS.md](AGENTS.md)** and read **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** before changing UI. `CLAUDE.md` and `.cursor/rules` retain useful starter guidance and point to those canonical documents.
 

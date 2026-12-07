@@ -1,16 +1,31 @@
 ---
 import { siteConfig } from "../config/site";
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+  skipLabel?: string;
+}
+
+const {
+  title = `${siteConfig.name} — ${siteConfig.title}`,
+  description = siteConfig.description,
+  lang = siteConfig.language,
+  skipLabel = "Skip to content",
+} = Astro.props;
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={siteConfig.language}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={siteConfig.description} />
+    <meta name="description" content={description} />
     <meta name="theme-color" content={siteConfig.accentColor} />
     <link
       rel="icon"
@@ -20,18 +35,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content={`${siteConfig.name} — ${siteConfig.title}`}
-    />
-    <meta property="og:description" content={siteConfig.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    <title>{siteConfig.name} — {siteConfig.title}</title>
+    <title>{title}</title>
   </head>
   <body style={`--accent: ${siteConfig.accentColor}`}>
     <a class="skip-link" href="#main">
-      Skip to content
+      {skipLabel}
     </a>
     <slot />
   </body>

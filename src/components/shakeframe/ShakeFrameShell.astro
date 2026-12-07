@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig, repositoryUrl } from "../../config/site";
+import {
+  shakeframeContent,
+  shakeframeMeta,
+  shakeframeAlternatePath,
+  type ShakeFrameLocale,
+  type ShakeFramePageId,
+} from "../../config/shakeframe";
+
+interface Props {
+  locale: ShakeFrameLocale;
+  page: ShakeFramePageId;
+  title: string;
+  description: string;
+}
+
+const { locale, page, title, description } = Astro.props;
+const copy = shakeframeContent[locale];
+const routes = shakeframeMeta.routes[locale];
+const alternateHref = shakeframeAlternatePath(locale, page);
+const alternateLang = locale === "en" ? "zh-Hans" : "en";
+
+const navItems: { id: ShakeFramePageId; label: string; href: string }[] = [
+  { id: "overview", label: copy.nav.overview, href: routes.overview },
+  { id: "privacy", label: copy.nav.privacy, href: routes.privacy },
+  { id: "support", label: copy.nav.support, href: routes.support },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={copy.htmlLang}
+  skipLabel={copy.skipLabel}
+>
+  <header class="site-header shell">
+    <div class="doc-brand">
+      <a class="wordmark" href="/" aria-label={`${siteConfig.name} home`}>
+        <span class="accent" aria-hidden="true">
+          [
+        </span>
+        {siteConfig.name}
+        <span class="accent" aria-hidden="true">
+          ]
+        </span>
+        <span class="wordmark-dot" aria-hidden="true"></span>
+      </a>
+      <span class="doc-brand-sep" aria-hidden="true">
+        /
+      </span>
+      <a class="doc-app-name" href={routes.overview}>
+        {copy.appName}
+      </a>
+    </div>
+
+    <nav aria-label={copy.navAriaLabel}>
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        {navItems.map(({ id, label, href }) => (
+          <li>
+            <a
+              href={href}
+              class={id === page ? "doc-nav-current" : undefined}
+              aria-current={id === page ? "page" : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            class="lang-pill"
+            href={alternateHref}
+            lang={alternateLang}
+            hreflang={alternateLang}
+          >
+            {copy.switchLanguageLabel}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site-footer shell">
+    <p>
+      © {new Date().getUTCFullYear()} {siteConfig.name}{" "}
+      <span class="footer-note">/ {copy.footer.note}</span>
+    </p>
+    <div class="flex flex-wrap gap-x-5 gap-y-2">
+      <a href="/">{copy.footer.homeLabel}</a>
+      <a href={repositoryUrl}>{copy.footer.sourceLabel} ↗</a>
+    </div>
+  </footer>
+</BaseLayout>
